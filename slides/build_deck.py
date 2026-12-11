@@ -9,13 +9,15 @@ Prose numbers on the slides come from results/phase*/summary*.txt.
 The PDF is printed with headless Google Chrome (fonts and KaTeX load from
 Google Fonts and cdnjs, so the first build needs an internet connection).
 """
-import argparse, csv, html, os, shutil, subprocess, sys
+import argparse, csv, functools, html, http.server, os, re, shutil, subprocess, sys
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "results")
 DECK = os.path.join(ROOT, "slides", "deck")
 PDF = os.path.join(ROOT, "slides", "final_presentation.pdf")
+NOTES_PDF = os.path.join(ROOT, "slides", "final_presentation_notes.pdf")
+NOTES = os.path.join(ROOT, "slides", "notes.md")
 REPO = "github.com/shaneap/ams520-splitting-and-sizing"
 MINUS = "−"
 
@@ -201,6 +203,36 @@ def regime_chart(dates, prob, vol_dates, vol, width=618, height=300):
     return "".join(out)
 
 
+# ---------------------------------------------------------------- speaker notes
+def inline_md(t):
+    t = re.sub(r'"([^"]*)"', "\u201c\\1\u201d", t).replace("'", "\u2019")   # typographic quotes
+    t = esc(t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
+
+
+def load_notes():
+    """slides/notes.md -> ([{title, seconds, html}] per slide, Q&A html)."""
+    with open(NOTES) as f:
+        text = re.sub(r"<!--.*?-->", "", f.read(), flags=re.S)
+    parts = re.split(r"^## +(.+)$", text, flags=re.M)
+    slides, qa = [], ""
+    for head, body in zip(parts[1::2], parts[2::2]):
+        lines = [l.strip() for l in body.strip().splitlines()]
+        if head.strip().lower().startswith("q&a"):
+            blocks = [b for b in re.split(r"\n\s*\n", body.strip()) if b.strip()]
+            qa = "".join(f"<p>{'<br>'.join(inline_md(x.strip()) for x in b.splitlines())}</p>" for b in blocks)
+            continue
+        m = re.match(r"(\d+)\.\s*(.+?)\s*\[(\d+):(\d\d)\]\s*$", head.strip())
+        if not m:
+            sys.exit(f"notes.md: cannot read the heading '## {head}' (want '## N. Title [m:ss]')")
+        items = "".join(f"<li>{inline_md(l[2:])}</li>" for l in lines if l.startswith("- "))
+        slides.append({"title": f"{m.group(1)}. {m.group(2)}", "seconds": int(m.group(3)) * 60 + int(m.group(4)),
+                       "html": f"<ul>{items}</ul>"})
+    return slides, qa
+
+
 # ---------------------------------------------------------------- slide frame
 SLIDES = []
 
@@ -227,13 +259,18 @@ F9 = tex(r"r_t^{\text{managed}} = \alpha + \beta\, r_t^{\text{unmanaged}} + \var
 
 def render():
     n = len(SLIDES)
+    notes, qa = load_notes()
+    if len(notes) != n:
+        sys.exit(f"notes.md has notes for {len(notes)} slides, the deck has {n}")
     parts = []
     for i, (label, title, body, ink, cls) in enumerate(SLIDES, 1):
+        nt = notes[i - 1]
         head = f"<header><h2>{title}</h2></header>" if title else ""
         foot = (f'<footer class="foot"><span>Splitting and Sizing</span><span>{esc(label)}</span>'
                 f'<span class="folio">{i:02d} / {n:02d}</span></footer>')
         k = "slide" + (" slide--ink" if ink else "") + (f" {cls}" if cls else "")
-        parts.append(f'<section class="{k}" aria-label="Slide {i}">{head}<div class="body">{body}</div>{foot}</section>')
+        parts.append(f'<section class="{k}" aria-label="Slide {i}" data-time="{nt["seconds"]}" data-notes-title="{esc(nt["title"])}">'
+                     f'{head}<div class="body">{body}</div>{foot}<template class="notes">{nt["html"]}</template></section>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -251,12 +288,14 @@ def render():
 <main class="deck">
 {''.join(parts)}
 </main>
+<template id="qa">{qa}</template>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>
 document.querySelectorAll('[data-tex]').forEach((el) => {{
   try {{ katex.render(el.dataset.tex, el, {{ throwOnError: false, displayMode: false }}); }} catch (e) {{}}
 }});
 </script>
+<script src="./deck.js"></script>
 </body>
 </html>
 """
@@ -618,7 +657,9 @@ def chrome():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-pdf", action="store_true")
+    ap.add_argument("--no-pdf", action="store_true", help="skip printing the two PDFs")
+    ap.add_argument("--serve", nargs="?", const=8520, type=int, metavar="PORT",
+                    help="after building, serve the deck on localhost for presenting (default port 8520)")
     args = ap.parse_args()
     build()
     out = os.path.join(DECK, "index.html")
@@ -626,8 +667,21 @@ if __name__ == "__main__":
         f.write(render())
     print(f"wrote {out} ({len(SLIDES)} slides)")
     if not args.no_pdf:
-        subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                        "--virtual-time-budget=20000", "--run-all-compositor-stages-before-draw",
-                        f"--print-to-pdf={PDF}", "file://" + out], check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        print(f"wrote {PDF}")
+        for target, url in ((PDF, "file://" + out), (NOTES_PDF, "file://" + out + "?mode=notes")):
+            subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                            "--virtual-time-budget=20000", "--run-all-compositor-stages-before-draw",
+                            f"--print-to-pdf={target}", url], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            print(f"wrote {target}")
+    if args.serve:
+        base = f"http://localhost:{args.serve}/index.html"
+        print(f"\nPresenter (your screen):  {base}?mode=presenter\n"
+              f"Audience (projector):     {base}?mode=present   (or the button in the presenter window; F = full screen)\n"
+              f"Printable notes:          {base}?mode=notes\nCtrl-C to stop.")
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=DECK)
+        handler.log_message = lambda *a: None
+        with http.server.ThreadingHTTPServer(("127.0.0.1", args.serve), handler) as srv:
+            try:
+                srv.serve_forever()
+            except KeyboardInterrupt:
+                pass
