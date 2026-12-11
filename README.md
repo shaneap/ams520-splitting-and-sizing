@@ -22,9 +22,9 @@ of turnover.
 
 | Research question | Answer | Evidence (`results/`) |
 | --- | --- | --- |
-| Does HRP beat 1/N, shrunk minimum variance and equal risk contribution out of sample? | **No.** Every risk based method cuts variance (to 0.48, 0.74 and 0.68 of 1/N, all p < 0.001), but 1/N diluted with T-bills to the same volatility has smaller drawdowns, so the cut reflects a lower risk level rather than allocation skill. No method improves the Sharpe ratio (all p > 0.4), and HRP and ERC do not differ significantly on variance or Sharpe. | `phase2/p2_table2_tests_vs_1N.csv`, `p2_table3b_risk_matched_1N.csv`, `p2_table3c_estimator_swap.csv`, `p2_table4` to `p2_table8` |
+| Does HRP beat 1/N, shrunk minimum variance and equal risk contribution out of sample? | **No.** Every risk based method cuts variance (to 0.47, 0.73 and 0.68 of 1/N, all p < 0.001), but 1/N diluted with T-bills to the same volatility has smaller drawdowns, so the cut reflects a lower risk level rather than allocation skill. No method improves the Sharpe ratio (all p > 0.4), and HRP and ERC do not differ significantly on variance or Sharpe. | `phase2/p2_table2_tests_vs_1N.csv`, `p2_table3b_risk_matched_1N.csv`, `p2_table3c_estimator_swap.csv`, `p2_table4` to `p2_table8` |
 | Does ML beat HAR at forecasting volatility, and does better accuracy give a better portfolio? | **No and no.** No gradient boosting model or the hidden Markov regime model beats HAR. HAR + VIX has the lowest QLIKE (p = 0.02 alone, 0.12 after Holm for 7 tests); Clark-West confirms VIX adds information in log variance. Accuracy and timing alpha are not reliably linked (Spearman +0.68, 95% CI [−0.72, 0.85]); anchoring each forecaster to its own past forecasts drops it to +0.22, so calibration of the exposure rule matters more than accuracy. | `phase2/p2_table9*`, `phase3/p3_table4` to `p3_table6` |
-| Do any gains survive costs, robust tests and overfitting checks? | **Risk reduction does, return gains do not.** Against the same allocation held at the overlay's average exposure, timing lowers variance on four of five allocations (1/N: ratio 0.82, p < 0.001; 60/40: 0.67) and significantly shrinks the worst drawdown for 60/40. No timing alpha is significant (1930 to 2026: t = 1.85). Probability of Backtest Overfitting is 0.60 for allocation and 0.62 for timing, and the best Deflated Sharpe Ratio is 0.74 (0.95 needed). | `phase3/p3_table1` to `p3_table3`, `phase2/p2_table12_long_history.csv`, `phase3/p3_table7_pbo.csv`, `phase3/p3_table8_deflated_sharpe.csv` |
+| Do any gains survive costs, HAC tests and overfitting checks? | **Risk reduction does, return gains do not.** Against the same allocation held at the overlay's average exposure, timing lowers variance on four of five allocations (HAR overlay; 1/N: ratio 0.82, p < 0.001; 60/40: 0.68) and significantly shrinks the worst drawdown for 60/40. No timing alpha is significant (1930 to 2026: t = 1.85). Probability of Backtest Overfitting is 0.60 for allocation and 0.62 for timing, and the best Deflated Sharpe Ratio is 0.74 (0.95 needed). | `phase3/p3_table1` to `p3_table3`, `phase2/p2_table12_long_history.csv`, `phase3/p3_table7_pbo.csv`, `phase3/p3_table8_deflated_sharpe.csv` |
 
 In one line: reducing risk is easy to do reliably; beating simple strategies on risk
 adjusted return is not.
@@ -44,7 +44,7 @@ gradient boosting results depend on the scikit-learn version. No internet connec
 needed after installing the packages, because the data is included in `data/`.
 
 ```bash
-git clone https://github.com/<your-username>/ams520-splitting-and-sizing.git
+git clone https://github.com/shaneap/ams520-splitting-and-sizing.git
 cd ams520-splitting-and-sizing
 
 python3 -m venv .venv

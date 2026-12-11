@@ -287,6 +287,7 @@ for k, d in enumerate(fc.index):
         ev2 += probs @ (params["cov"][:, 0, 0] + params["mu"][:, 0] ** 2)
     hmm_rows[d] = {"forecast": ev2 / HORIZON / 1e4, "p_turbulent": pt[1]}
 hmm = pd.DataFrame(hmm_rows).T
+hmm.to_csv(f"{OUT}/p3_hmm_filtered.csv")   # filtered regime probabilities (used by the slides)
 fc["HMM regime"] = hmm["forecast"]
 last = fits[max(fits)]
 reg = pd.DataFrame({
