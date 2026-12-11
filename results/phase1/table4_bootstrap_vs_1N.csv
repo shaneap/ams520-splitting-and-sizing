@@ -1,0 +1,4 @@
+,Sharpe diff vs 1/N,Sharpe diff 95% CI,Variance ratio vs 1/N,Var ratio 95% CI
+MinVar (shrunk),-0.013,"[-0.26, 0.23]",0.475,"[0.43, 0.52]"
+Equal Risk Contrib.,0.022,"[-0.11, 0.15]",0.735,"[0.69, 0.78]"
+HRP,-0.081,"[-0.32, 0.16]",0.683,"[0.60, 0.77]"

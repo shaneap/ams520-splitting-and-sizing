@@ -1,0 +1,51 @@
+Data: 2004-11-19 to 2026-10-06, 5503 trading days, 6 ETFs
+
+=== Table 1: ETF summary statistics (full sample) ===
+     Ann. return  Ann. volatility  Sharpe  Max drawdown   Skew  Excess kurtosis
+SPY        0.110            0.188   0.555        -0.552 -0.002           15.509
+EFA        0.063            0.209   0.314        -0.610 -0.040           14.283
+IEF        0.029            0.067   0.202        -0.239  0.140            2.763
+TLT        0.027            0.145   0.134        -0.484  0.083            3.529
+LQD        0.037            0.084   0.262        -0.250  0.044           60.332
+GLD        0.104            0.183   0.535        -0.456 -0.307            6.420
+
+=== Table 2: Correlation of daily returns ===
+      SPY   EFA   IEF   TLT   LQD   GLD
+SPY  1.00  0.88 -0.28 -0.30  0.20  0.07
+EFA  0.88  1.00 -0.25 -0.27  0.22  0.18
+IEF -0.28 -0.25  1.00  0.91  0.58  0.21
+TLT -0.30 -0.27  0.91  1.00  0.56  0.16
+LQD  0.20  0.22  0.58  0.56  1.00  0.15
+GLD  0.07  0.18  0.21  0.16  0.15  1.00
+
+=== Volatility clustering in SPY ===
+Avg autocorrelation of returns, lags 1-20:          -0.008
+Avg autocorrelation of |returns| (size), lags 1-20: 0.294
+
+=== Table 3: Layer 1 out of sample, 2007-12-03 to 2026-10-06, net of 10 bps costs ===
+                     Ann. return  Ann. volatility  Sharpe  Max drawdown  Avg monthly turnover
+1/N                        0.060            0.086   0.565        -0.232                 0.023
+MinVar (shrunk)            0.046            0.059   0.552        -0.202                 0.032
+Equal Risk Contrib.        0.056            0.073   0.587        -0.223                 0.022
+HRP                        0.047            0.071   0.484        -0.228                 0.034
+
+=== Table 4: Bootstrap comparison vs 1/N (CI excluding 0 for Sharpe, or 1 for variance, means a real difference) ===
+                    Sharpe diff vs 1/N Sharpe diff 95% CI Variance ratio vs 1/N Var ratio 95% CI
+MinVar (shrunk)                 -0.013      [-0.26, 0.23]                 0.475     [0.43, 0.52]
+Equal Risk Contrib.              0.022      [-0.11, 0.15]                 0.735     [0.69, 0.78]
+HRP                             -0.081      [-0.32, 0.16]                 0.683     [0.60, 0.77]
+
+=== Table 5: Volatility forecast accuracy, 202 monthly forecasts (2009-11-30 to 2026-08-31) ===
+                   QLIKE (lower better)  RMSE of ann. vol  Corr(log fcst, log real)
+Trailing 1m                      0.5552            0.0901                    0.5232
+EWMA                             0.4672            0.0855                    0.5384
+HAR                              0.3651            0.0776                    0.5379
+Gradient boosting                0.3457            0.0801                    0.5594
+
+=== Table 6: Volatility managed SPY vs buy and hold (net of costs) ===
+                   Ann. return  Ann. volatility  Sharpe  Max drawdown  Avg exposure  Avg monthly turnover
+Trailing 1m              0.118            0.130   0.811        -0.232         0.872                 0.200
+EWMA                     0.117            0.130   0.805        -0.225         0.874                 0.156
+HAR                      0.112            0.123   0.808        -0.199         0.837                 0.233
+Gradient boosting        0.112            0.124   0.798        -0.204         0.856                 0.230
+Buy & hold SPY           0.144            0.170   0.789        -0.337         1.000                 0.000

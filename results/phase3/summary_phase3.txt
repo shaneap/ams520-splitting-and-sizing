@@ -1,0 +1,117 @@
+Data: 2004-11-19 to 2026-10-06, 5503 trading days; trades fill 1 trading day after each signal
+
+=== P3 Table 1: Combined system, 2007-12-04 to 2026-10-06, net of 10 bps ===
+Each Layer 1 portfolio alone, with the volatility overlay, and at a constant exposure matched to the overlay's average (the fair benchmark)
+                                 Ann. return  Ann. volatility  Sharpe  Max drawdown  Avg exposure  Alone: Max DD  Matched: Sharpe  Matched: Max DD
+Layer 1             Overlay                                                                                                                       
+1/N                 HAR                0.051            0.065   0.579        -0.161         0.840         -0.231            0.578           -0.195
+                    Trailing 1m        0.053            0.066   0.601        -0.149         0.849         -0.231            0.578           -0.197
+MinVar (shrunk)     HAR                0.041            0.047   0.591        -0.130         0.853         -0.201            0.559           -0.172
+                    Trailing 1m        0.042            0.046   0.617        -0.117         0.848         -0.201            0.559           -0.171
+Equal Risk Contrib. HAR                0.048            0.059   0.596        -0.149         0.846         -0.222            0.594           -0.190
+                    Trailing 1m        0.049            0.058   0.616        -0.138         0.846         -0.222            0.594           -0.190
+HRP                 HAR                0.040            0.057   0.476        -0.172         0.835         -0.234            0.483           -0.197
+                    Trailing 1m        0.041            0.057   0.496        -0.161         0.838         -0.234            0.483           -0.198
+60/40 (SPY/IEF)     HAR                0.067            0.073   0.731        -0.174         0.808         -0.322            0.644           -0.265
+                    Trailing 1m        0.070            0.075   0.761        -0.150         0.827         -0.322            0.644           -0.271
+
+=== P3 Table 2: Does timing beat the same average exposure? (overlay vs matched) ===
+Var ratio < 1 with small p = timing lowers risk beyond holding less. DD gap = overlay max drawdown minus matched (positive = smaller loss), 95% block bootstrap CI.
+                                 Var ratio vs matched  Var lo  Var hi  Var p (matched)  Sharpe diff vs matched  Sharpe p (matched)  DD gap vs matched  DD gap lo  DD gap hi  Timing alpha (ann.)  Alpha t
+Layer 1             Overlay                                                                                                                                                                              
+1/N                 HAR                         0.819   0.754   0.890            0.000                   0.001               0.986              0.035     -0.016      0.061                0.003    0.851
+                    Trailing 1m                 0.818   0.722   0.928            0.002                   0.023               0.783              0.048     -0.025      0.094                0.006    1.292
+MinVar (shrunk)     HAR                         0.863   0.812   0.917            0.000                   0.032               0.525              0.042     -0.011      0.053                0.003    0.933
+                    Trailing 1m                 0.832   0.762   0.909            0.000                   0.058               0.437              0.054     -0.012      0.072                0.005    1.401
+Equal Risk Contrib. HAR                         0.889   0.834   0.947            0.000                   0.002               0.972              0.041     -0.021      0.045                0.002    0.744
+                    Trailing 1m                 0.868   0.785   0.959            0.005                   0.022               0.778              0.052     -0.027      0.066                0.005    1.379
+HRP                 HAR                         0.920   0.840   1.008            0.073                  -0.007               0.891              0.025     -0.030      0.046                0.001    0.525
+                    Trailing 1m                 0.911   0.814   1.020            0.107                   0.014               0.846              0.037     -0.038      0.063                0.004    0.968
+60/40 (SPY/IEF)     HAR                         0.679   0.596   0.774            0.000                   0.087               0.288              0.091      0.001      0.130                0.009    1.676
+                    Trailing 1m                 0.668   0.575   0.775            0.000                   0.118               0.216              0.121      0.008      0.164                0.012    1.860
+
+=== P3 Table 3: Worst drawdown inside each crisis window, overlay vs matched exposure ===
+                                 2008 DD  2008 DD matched  2020 DD  2020 DD matched  2022 DD  2022 DD matched      Trough Trough alone
+Layer 1             Overlay                                                                                                           
+1/N                 HAR           -0.161           -0.179   -0.132           -0.126   -0.144           -0.188  2009-03-09   2022-10-20
+                    Trailing 1m   -0.139           -0.180   -0.148           -0.127   -0.139           -0.189  2022-09-27   2022-10-20
+MinVar (shrunk)     HAR           -0.116           -0.110   -0.072           -0.069   -0.115           -0.159  2022-10-20   2022-10-20
+                    Trailing 1m   -0.098           -0.109   -0.081           -0.068   -0.101           -0.158  2022-09-27   2022-10-20
+Equal Risk Contrib. HAR           -0.137           -0.130   -0.128           -0.117   -0.138           -0.180  2022-10-20   2022-10-20
+                    Trailing 1m   -0.107           -0.130   -0.138           -0.117   -0.126           -0.180  2022-10-20   2022-10-20
+HRP                 HAR           -0.114           -0.108   -0.153           -0.132   -0.130           -0.171  2022-10-20   2022-10-20
+                    Trailing 1m   -0.116           -0.109   -0.157           -0.132   -0.113           -0.172  2022-10-20   2022-10-20
+60/40 (SPY/IEF)     HAR           -0.174           -0.265   -0.108           -0.152   -0.120           -0.169  2009-03-09   2009-03-09
+                    Trailing 1m   -0.150           -0.271   -0.118           -0.155   -0.123           -0.173  2009-03-09   2009-03-09
+(Part A took 3s)
+
+=== P3 Table 4: Two state hidden Markov model of SPY and IEF (last refit, 2026-01-30) ===
+                 SPY vol (ann.)  IEF vol (ann.)  Stock-bond corr  Expected length (days)
+Calm state                0.105           0.052           -0.236                  37.203
+Turbulent state           0.324           0.100           -0.328                  13.314
+HMM forecast QLIKE 0.449 vs HAR 0.365; DM stat 2.05, p 0.042 (negative = HMM better)
+(Part B took 1s)
+
+=== P3 Table 5: Forecast accuracy vs portfolio value, SPY, 202 months (2009-11-30 to 2026-08-31), pre-registered exposure rule ===
+The perfect foresight row knows the variance of the month it is invested in: an infeasible upper bound, not an achievable target.
+                                QLIKE  Median fcst / typical^2  Economic error  False alarm rate  Avg exposure  Sharpe  Timing alpha (ann.)  Alpha t
+Perfect foresight (infeasible)  0.000                    0.886           0.000             0.000         0.870   1.306                0.057    4.991
+HAR + VIX                       0.287                    1.216           0.103             0.277         0.844   0.785                0.006    0.639
+GBM + VIX (tuned)               0.325                    1.289           0.126             0.375         0.826   0.720               -0.002   -0.207
+VIX (raw)                       0.334                    1.645           0.155             0.571         0.760   0.765                0.004    0.407
+GBM (Phase I)                   0.353                    1.215           0.130             0.357         0.828   0.767                0.005    0.510
+GBM (tuned)                     0.358                    1.270           0.132             0.384         0.824   0.753                0.003    0.300
+HAR                             0.365                    1.255           0.120             0.375         0.835   0.801                0.008    1.066
+Blend 75% HAR                   0.388                    1.120           0.114             0.304         0.847   0.800                0.008    1.044
+Blend 50% HAR                   0.425                    1.009           0.109             0.259         0.857   0.800                0.008    1.037
+HMM regime                      0.449                    1.726           0.210             1.000         0.703   0.832                0.007    1.364
+EWMA                            0.459                    0.886           0.106             0.188         0.872   0.787                0.007    0.868
+Blend 25% HAR                   0.480                    0.981           0.107             0.214         0.864   0.796                0.007    0.971
+Trailing 1m                     0.555                    0.910           0.106             0.179         0.871   0.796                0.007    0.965
+
+=== P3 Table 6: Does the accuracy vs alpha link depend on the exposure rule? ===
+Negative Spearman = more accurate (lower QLIKE) forecasters earn more alpha
+                                             Spearman(QLIKE, alpha), base models  Spearman, with blends      Alpha range
+Median anchor, capped at 1 (pre-registered)                                0.683                  0.615  -0.002 to 0.008
+Own forecast anchor, capped at 1                                           0.217                  0.217   0.000 to 0.008
+Median anchor, uncapped (up to 2x)                                         0.800                  0.867   0.002 to 0.013
+Timing alpha by forecaster and rule:
+                   Median anchor, capped at 1 (pre-registered)  Own forecast anchor, capped at 1  Median anchor, uncapped (up to 2x)
+Blend 25% HAR                                            0.007                             0.007                               0.011
+Blend 50% HAR                                            0.008                             0.008                               0.009
+Blend 75% HAR                                            0.008                             0.007                               0.008
+EWMA                                                     0.007                             0.007                               0.010
+GBM (Phase I)                                            0.005                             0.005                               0.007
+GBM (tuned)                                              0.003                             0.003                               0.005
+GBM + VIX (tuned)                                       -0.002                             0.000                               0.002
+HAR                                                      0.008                             0.007                               0.007
+HAR + VIX                                                0.006                             0.008                               0.005
+HMM regime                                               0.007                             0.008                               0.007
+Trailing 1m                                              0.007                             0.007                               0.013
+VIX (raw)                                                0.004                             0.007                               0.005
+
+Pre-registered rule, 9 base forecasters: Spearman(QLIKE, alpha) = +0.68, 95% block bootstrap CI [-0.72, 0.85]
+Infeasible perfect foresight bound: Sharpe 1.306, timing alpha 0.057; buy and hold Sharpe 0.785
+(Part C took 1s)
+
+=== P3 Table 7: Probability of Backtest Overfitting (16 blocks, 12,870 splits) ===
+PBO = how often the variant that looks best in one half ranks below median in the other half. Near 0.5 or above means picking the best backtest is no better than chance.
+                                                                      Variants  Days        From   PBO  Median OOS Sharpe of IS winner
+Layer 1 allocations (all lookbacks, rebalancing, estimators, 6 ETFs)        35  4214  2010-01-05 0.601                           0.603
+Layer 2 timing of SPY (all forecasters and rules)                           35  4236  2009-12-02 0.624                           0.755
+(Part D took 1s)
+
+=== P3 Table 8: Deflated Sharpe Ratio, top 4 variants per family ===
+Each variant's alpha over its simple benchmark at matched market exposure. The hurdle is the best information ratio expected by luck among the family's N tries, scaled to the variant's own sample length. DSR >= 0.95 would be significant.
+  Layer 1 (alpha vs 1/N): N = 33 variants, effective N = 6.5
+  Timing (alpha vs unmanaged): N = 47 variants, effective N = 17.0
+                                                                                                               Ann. info ratio     Days  Hurdle (ann.)  PSR (no deflation)   DSR  DSR (eff. N, lenient)
+Layer 1 (alpha vs 1/N)      L1 | MinVar (shrunk) | 11 ETFs, 756d, monthly, 10bps                                         0.174 4427.000          0.271               0.767 0.341                  0.501
+                            L1 | Equal Risk Contrib. with Ledoit-Wolf covariance | core, 756d, monthly, 10bps            0.152 4739.000          0.262               0.745 0.316                  0.474
+                            L1 | Equal Risk Contrib. | core, 756d, monthly, 10bps                                        0.148 4739.000          0.262               0.740 0.310                  0.467
+                            L1 | MinVar (shrunk) | core, 756d, monthly, 10bps                                            0.141 4739.000          0.262               0.730 0.300                  0.455
+Timing (alpha vs unmanaged) L1+L2 | 60/40 (SPY/IEF) + Trailing 1m overlay | core, 756d, monthly                          0.423 4739.000          0.274               0.965 0.739                  0.806
+                            L1+L2 | 60/40 (SPY/IEF) + HAR overlay | core, 756d, monthly                                  0.362 4739.000          0.274               0.941 0.647                  0.726
+                            L2 | HMM regime | SPY, Median anchor, capped at 1 (pre-registered)                           0.310 4236.000          0.290               0.897 0.533                  0.620
+                            L2 | HMM regime | SPY, Own forecast anchor, capped at 1                                      0.287 4236.000          0.290               0.879 0.495                  0.583
+(Part E took 0s)

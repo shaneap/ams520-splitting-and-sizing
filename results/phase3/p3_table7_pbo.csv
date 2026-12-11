@@ -1,0 +1,3 @@
+,Variants,Days,From,PBO,Median OOS Sharpe of IS winner
+"Layer 1 allocations (all lookbacks, rebalancing, estimators, 6 ETFs)",35,4214,2010-01-05,0.6005439005439005,0.6033364766795242
+Layer 2 timing of SPY (all forecasters and rules),35,4236,2009-12-02,0.6241647241647241,0.7551958736325823

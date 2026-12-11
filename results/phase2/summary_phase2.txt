@@ -1,0 +1,199 @@
+Core data: 2004-11-19 to 2026-10-06, 5503 trading days, 6 ETFs
+Expanded universe: 2006-02-07 to 2026-10-06, 11 ETFs
+
+=== P2 Table 1: Layer 1, 2007-12-04 to 2026-10-06, net of 10 bps ===
+                     Ann. return  Ann. volatility  Sharpe  Max drawdown  CVaR 95% (daily)  Turnover / yr  Effective N
+1/N                        0.062            0.086   0.576        -0.231            -0.012          0.297        6.000
+MinVar (shrunk)            0.046            0.059   0.558        -0.201            -0.009          0.391        2.073
+Equal Risk Contrib.        0.056            0.073   0.593        -0.222            -0.011          0.279        5.157
+HRP                        0.047            0.071   0.482        -0.234            -0.010          0.417        3.248
+60/40 (SPY/IEF)            0.082            0.111   0.642        -0.322            -0.017          0.248        1.923
+
+=== P2 Table 2: Ledoit-Wolf HAC tests vs 1/N (variance: H0 ratio = 1; Sharpe: H0 difference = 0) ===
+                     Var ratio    Var 95% CI  Var p  Sharpe diff  Sharpe 95% CI  Sharpe p
+MinVar (shrunk)          0.475  [0.44, 0.52]  0.000       -0.018  [-0.26, 0.22]     0.880
+Equal Risk Contrib.      0.735  [0.70, 0.78]  0.000        0.016  [-0.12, 0.15]     0.811
+HRP                      0.684  [0.61, 0.77]  0.000       -0.095  [-0.35, 0.16]     0.462
+60/40 (SPY/IEF)          1.672  [1.55, 1.80]  0.000        0.066  [-0.21, 0.34]     0.635
+
+=== P2 Table 3: Ledoit-Wolf HAC tests vs 60/40 ===
+                     Var ratio    Var 95% CI  Var p  Sharpe diff  Sharpe 95% CI  Sharpe p
+1/N                      0.598  [0.56, 0.64]  0.000       -0.066  [-0.34, 0.21]     0.635
+MinVar (shrunk)          0.284  [0.25, 0.32]  0.000       -0.085  [-0.47, 0.30]     0.665
+Equal Risk Contrib.      0.440  [0.39, 0.49]  0.000       -0.050  [-0.40, 0.30]     0.778
+HRP                      0.409  [0.35, 0.47]  0.000       -0.161  [-0.58, 0.26]     0.456
+
+Cross check, block bootstrap Sharpe diff CI vs 1/N: MinVar (shrunk) [-0.26, 0.24]; Equal Risk Contrib. [-0.11, 0.14]; HRP [-0.34, 0.15]
+
+=== P2 Table 3b: Each method vs 1/N diluted with T-bills to the same volatility ===
+                     1/N share kept  Method: Max DD  Diluted 1/N: Max DD  Method: CVaR 95%  Diluted 1/N: CVaR 95%  Method: Ann. return  Diluted 1/N: Ann. return
+MinVar (shrunk)               0.689          -0.201               -0.161            -0.009                 -0.009                0.046                     0.047
+Equal Risk Contrib.           0.857          -0.222               -0.199            -0.011                 -0.011                0.056                     0.055
+HRP                           0.827          -0.234               -0.192            -0.010                 -0.010                0.047                     0.054
+
+HRP vs equal risk contribution: variance ratio 0.930 [0.86, 1.01], p 0.075; Sharpe difference -0.111 [-0.25, 0.02], p 0.106
+
+=== P2 Table 3c: Each method with the other covariance estimator ===
+                                                 Var ratio vs 1/N  Sharpe  Sharpe diff vs 1/N  Sharpe p  Max DD
+MinVar with sample covariance                               0.462   0.516              -0.060     0.650  -0.202
+Equal Risk Contrib. with Ledoit-Wolf covariance             0.747   0.595               0.018     0.783  -0.224
+HRP with Ledoit-Wolf covariance                             0.685   0.510              -0.067     0.582  -0.220
+(Step 3 took 2s)
+
+=== P2 Table 4: Sensitivity to lookback and rebalancing, all on 2009-11-20 onward (tests vs 1/N) ===
+ Lookback Rebalance              Method  Var ratio  Var p  Sharpe diff  Sharpe p  Max DD  1/N Max DD
+      252   monthly     MinVar (shrunk)      0.518    0.0       -0.095     0.354  -0.214      -0.231
+      252   monthly Equal Risk Contrib.      0.783    0.0       -0.053     0.278  -0.225      -0.231
+      252   monthly                 HRP      0.695    0.0       -0.192     0.046  -0.245      -0.231
+      252 quarterly     MinVar (shrunk)      0.520    0.0       -0.095     0.365  -0.219      -0.232
+      252 quarterly Equal Risk Contrib.      0.791    0.0       -0.069     0.158  -0.229      -0.232
+      252 quarterly                 HRP      0.702    0.0       -0.207     0.033  -0.247      -0.232
+      504   monthly     MinVar (shrunk)      0.503    0.0       -0.060     0.598  -0.199      -0.231
+      504   monthly Equal Risk Contrib.      0.785    0.0       -0.022     0.689  -0.223      -0.231
+      504   monthly                 HRP      0.703    0.0       -0.160     0.133  -0.240      -0.231
+      504 quarterly     MinVar (shrunk)      0.506    0.0       -0.061     0.595  -0.199      -0.232
+      504 quarterly Equal Risk Contrib.      0.791    0.0       -0.029     0.600  -0.224      -0.232
+      504 quarterly                 HRP      0.705    0.0       -0.164     0.123  -0.233      -0.232
+      756   monthly     MinVar (shrunk)      0.498    0.0       -0.045     0.710  -0.201      -0.231
+      756   monthly Equal Risk Contrib.      0.794    0.0       -0.009     0.880  -0.222      -0.231
+      756   monthly                 HRP      0.716    0.0       -0.134     0.225  -0.234      -0.231
+      756 quarterly     MinVar (shrunk)      0.501    0.0       -0.049     0.682  -0.203      -0.232
+      756 quarterly Equal Risk Contrib.      0.802    0.0       -0.015     0.789  -0.224      -0.232
+      756 quarterly                 HRP      0.723    0.0       -0.148     0.181  -0.232      -0.232
+     1260   monthly     MinVar (shrunk)      0.500    0.0       -0.106     0.386  -0.201      -0.231
+     1260   monthly Equal Risk Contrib.      0.805    0.0       -0.041     0.490  -0.223      -0.231
+     1260   monthly                 HRP      0.721    0.0       -0.166     0.113  -0.219      -0.231
+     1260 quarterly     MinVar (shrunk)      0.505    0.0       -0.108     0.376  -0.201      -0.232
+     1260 quarterly Equal Risk Contrib.      0.812    0.0       -0.042     0.473  -0.224      -0.232
+     1260 quarterly                 HRP      0.728    0.0       -0.168     0.112  -0.226      -0.232
+
+=== P2 Table 5: Sharpe ratio under different trading costs (main config) ===
+                     0 bps  10 bps  25 bps
+1/N                  0.580   0.576   0.571
+MinVar (shrunk)      0.564   0.558   0.548
+Equal Risk Contrib.  0.596   0.593   0.587
+HRP                  0.488   0.482   0.473
+60/40 (SPY/IEF)      0.645   0.642   0.639
+
+=== P2 Table 6: HRP with different clustering (linkage) methods ===
+                Ann. return  Ann. volatility  Sharpe  Max drawdown  CVaR 95% (daily)  Var ratio vs 1/N  Sharpe diff vs 1/N  Sharpe p
+HRP (single)          0.047            0.071   0.482        -0.234             -0.01             0.684              -0.095     0.462
+HRP (average)         0.046            0.071   0.473        -0.230             -0.01             0.685              -0.103     0.432
+HRP (complete)        0.046            0.071   0.474        -0.230             -0.01             0.681              -0.102     0.428
+HRP (ward)            0.044            0.071   0.450        -0.225             -0.01             0.685              -0.126     0.318
+(Step 4 took 6s)
+
+=== P2 Table 7: 11 ETF universe vs core 6 on the same window (2009-03-03 onward) ===
+                                         Ann. return  Ann. volatility  Sharpe  Max drawdown  CVaR 95% (daily)  Turnover / yr  Effective N
+1/N                 11 ETFs                    0.086            0.099   0.740        -0.210            -0.014          0.322       11.000
+                    6 ETFs, same window        0.077            0.080   0.787        -0.231            -0.011            NaN        6.000
+MinVar (shrunk)     11 ETFs                    0.045            0.052   0.600        -0.160            -0.007          0.521        2.938
+                    6 ETFs, same window        0.052            0.056   0.676        -0.201            -0.008            NaN        2.039
+Equal Risk Contrib. 11 ETFs                    0.061            0.068   0.701        -0.192            -0.010          0.296        8.085
+                    6 ETFs, same window        0.065            0.071   0.729        -0.222            -0.010            NaN        5.176
+HRP                 11 ETFs                    0.048            0.060   0.579        -0.174            -0.009          0.475        4.524
+                    6 ETFs, same window        0.051            0.068   0.564        -0.234            -0.010            NaN        3.264
+Tests vs 1/N within the 11 ETF universe:
+                     Var ratio  Var p  Sharpe diff  Sharpe 95% CI  Sharpe p
+MinVar (shrunk)          0.275  0.000       -0.140  [-0.48, 0.20]     0.415
+Equal Risk Contrib.      0.475  0.000       -0.040  [-0.25, 0.17]     0.711
+HRP                      0.365  0.000       -0.162  [-0.48, 0.15]     0.313
+(Step 5 took 1s)
+
+=== P2 Table 8: Layer 1 by subperiod ===
+     Period              Method  Ann. return  Sharpe  Max DD  Var ratio vs 1/N
+  2008-2013                 1/N        0.061   0.635  -0.211             1.000
+  2008-2013     MinVar (shrunk)        0.061   0.938  -0.129             0.429
+  2008-2013 Equal Risk Contrib.        0.062   0.805  -0.153             0.609
+  2008-2013                 HRP        0.060   0.772  -0.130             0.632
+  2008-2013     60/40 (SPY/IEF)        0.066   0.532  -0.314             1.866
+  2014-2019                 1/N        0.063   1.002  -0.076             1.000
+  2014-2019     MinVar (shrunk)        0.057   1.209  -0.048             0.528
+  2014-2019 Equal Risk Contrib.        0.063   1.092  -0.068             0.806
+  2014-2019                 HRP        0.057   1.074  -0.063             0.673
+  2014-2019     60/40 (SPY/IEF)        0.089   1.092  -0.106             1.777
+  2020-2021                 1/N        0.101   1.009  -0.150             1.000
+  2020-2021     MinVar (shrunk)        0.051   0.889  -0.081             0.318
+  2020-2021 Equal Risk Contrib.        0.065   0.773  -0.138             0.726
+  2020-2021                 HRP        0.011   0.148  -0.157             0.693
+  2020-2021     60/40 (SPY/IEF)        0.158   1.115  -0.187             1.997
+       2022                 1/N       -0.163  -1.517  -0.222             1.000
+       2022     MinVar (shrunk)       -0.149  -1.788  -0.186             0.618
+       2022 Equal Risk Contrib.       -0.161  -1.645  -0.212             0.838
+       2022                 HRP       -0.158  -1.737  -0.204             0.733
+       2022     60/40 (SPY/IEF)       -0.167  -1.201  -0.209             1.585
+2023 onward                 1/N        0.109   0.695  -0.092             1.000
+2023 onward     MinVar (shrunk)        0.062   0.263  -0.087             0.550
+2023 onward Equal Risk Contrib.        0.101   0.653  -0.088             0.875
+2023 onward                 HRP        0.092   0.595  -0.080             0.748
+2023 onward     60/40 (SPY/IEF)        0.139   0.946  -0.106             1.111
+
+=== Gradient boosting tuning (pre-sample only) ===
+Tuned gbm: depth 2, learning rate 0.1, 300 trees, min leaf 50 (mean QLIKE over 3 rolling validation years 1.039, 24 settings tried)
+Tuned gbm_vix: depth 3, learning rate 0.1, 100 trees, min leaf 50 (mean QLIKE over 3 rolling validation years 1.114, 24 settings tried)
+
+=== P2 Table 9: Forecast accuracy, 202 monthly forecasts (2009-11-30 to 2026-08-31). DM: negative = beats HAR; Holm adjusts for testing 7 models against HAR ===
+                    QLIKE  RMSE ann. vol  Corr(log)  Median fcst/real  DM stat vs HAR    DM p  DM p (Holm)
+HAR + VIX          0.2866         0.0705     0.6517            1.3478         -2.2863  0.0233       0.1164
+GBM + VIX (tuned)  0.3246         0.0809     0.5962            1.4767         -1.3062  0.1930       0.7719
+VIX (raw)          0.3339         0.0801     0.6602            1.9107         -0.7257  0.4689       1.0000
+GBM (Phase I)      0.3525         0.0879     0.5443            1.5171         -0.6198  0.5361       1.0000
+GBM (tuned)        0.3577         0.0906     0.5352            1.4487         -0.4185  0.6761       1.0000
+HAR                0.3652         0.0776     0.5377            1.4093             NaN     NaN          NaN
+EWMA               0.4587         0.0845     0.5479            1.0257          2.5101  0.0129       0.0771
+Trailing 1m        0.5552         0.0901     0.5232            1.0287          3.8143  0.0002       0.0013
+Clark-West test, does adding VIX to HAR help? (positive t = it helps)
+              Clark-West t  one sided p
+log variance         6.135        0.000
+variance             1.407        0.080
+DM HAR + VIX vs HAR, first half (2009-11-30 to 2018-03-29): stat -1.43, p 0.156
+DM HAR + VIX vs HAR, second half (2018-04-30 to 2026-08-31): stat -1.80, p 0.074
+Share of HAR + VIX's total QLIKE gain from its single best month (2020-02-28): 32%
+
+GBM + VIX permutation importance (log variance MSE, scored 2023-08-30 to 2026-09-03):
+              MSE increase when shuffled    sd
+log_vix_var                        0.167 0.016
+ret_63                             0.038 0.005
+vix_gap                            0.000 0.004
+log_rv_d                          -0.001 0.000
+log_rv_w                          -0.002 0.003
+log_rv_m                          -0.005 0.003
+ret_21                            -0.006 0.002
+log_tlt_rv_m                      -0.019 0.003
+(Step 8 took 113s)
+
+=== P2 Table 10: Volatility managed SPY vs buy and hold and vs a constant exposure portfolio with the SAME average exposure ===
+                   Ann. return  Ann. volatility  Sharpe  Max drawdown  Avg exposure  Matched: return  Matched: Max DD
+Buy & hold SPY           0.143            0.170   0.785        -0.337         1.000              NaN              NaN
+Trailing 1m              0.116            0.130   0.796        -0.213         0.872            0.127           -0.297
+EWMA                     0.115            0.130   0.787        -0.208         0.873            0.127           -0.297
+VIX (raw)                0.096            0.109   0.764        -0.153         0.761            0.113           -0.261
+HAR                      0.112            0.123   0.801        -0.187         0.836            0.123           -0.286
+HAR + VIX                0.108            0.121   0.785        -0.178         0.845            0.124           -0.288
+GBM (Phase I)            0.105            0.121   0.767        -0.175         0.829            0.122           -0.283
+GBM (tuned)              0.103            0.121   0.753        -0.179         0.825            0.121           -0.282
+GBM + VIX (tuned)        0.099            0.120   0.720        -0.180         0.828            0.122           -0.283
+
+=== P2 Table 11: Alpha vs SPY (monthly excess returns, Newey-West errors). Positive, significant alpha = timing adds value beyond holding less stock ===
+                   Alpha (ann.)  Alpha t     Alpha 95% CI  Beta  Appraisal ratio
+Trailing 1m               0.007    0.965  [-0.008, 0.022] 0.725            0.188
+EWMA                      0.007    0.868  [-0.009, 0.023] 0.720            0.178
+VIX (raw)                 0.003    0.398  [-0.013, 0.020] 0.602            0.106
+HAR                       0.008    1.066  [-0.006, 0.022] 0.687            0.240
+HAR + VIX                 0.006    0.632  [-0.012, 0.023] 0.677            0.165
+GBM (Phase I)             0.005    0.510  [-0.013, 0.022] 0.665            0.122
+GBM (tuned)               0.003    0.300  [-0.014, 0.019] 0.667            0.069
+GBM + VIX (tuned)        -0.002   -0.207  [-0.020, 0.016] 0.670           -0.052
+
+Accuracy vs performance (Phase III preview), across 8 forecasters: rank corr(QLIKE, Sharpe) = 0.62, rank corr(QLIKE, alpha) = 0.62 (negative = more accurate models do better)
+
+=== P2 Table 12: Layer 2 on the US stock market, 1930-11-03 to 2026-10-06 (Ken French data) ===
+                   Ann. return  Ann. volatility  Sharpe  Max drawdown  CVaR 95% (daily)  Avg exposure  Matched: return  Matched: Max DD  Alpha (ann.)  Alpha t  Beta  Appraisal ratio
+Buy & hold market        0.104            0.173   0.479        -0.723            -0.025         1.000              NaN              NaN           NaN      NaN   NaN              NaN
+Trailing 1m              0.093            0.120   0.543        -0.443            -0.018         0.845            0.095           -0.653         0.010    1.911 0.669            0.205
+HAR                      0.091            0.115   0.541        -0.475            -0.017         0.811            0.093           -0.636         0.009    1.850 0.649            0.207
+DM test, trailing 1m vs HAR (QLIKE), 1151 months: stat 5.24, p 0.000
+(Step 11 took 3s)
+
+=== Trial log: 53 variants saved to trials_returns.csv ===
+Sharpe across all variants: min 0.45, median 0.61, max 0.80 (L2 | HAR | SPY, capped 100%)

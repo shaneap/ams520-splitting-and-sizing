@@ -1,0 +1,8 @@
+# Tested with Python 3.10 to 3.13. Exact versions used for the reported results:
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+matplotlib==3.10.3
+# Only needed to rebuild the data from scratch (scripts/download_data.py):
+# yfinance requests
